@@ -1,1 +1,12 @@
- Here's where I'll write about preprocessing
+# Preprocessing
+
+FirstDerivative
+SecondDerivative
+FractionalDerivative
+SavitzkyGolay
+
+MultiplicativeScatterCorrection
+
+OrthogonalSignalCorrection
+
+DirectStandardization
