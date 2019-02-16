@@ -8,34 +8,34 @@ Regression metrics are unanomously computed from a true vector (Y) and a predict
 #### ME( y, yhat ) 
 Calculates the mean error.
 
-#### MAE( y, yhat ) = ( 1.0 / size(Y)[1] ) * sum( abs.( ( y - yhat ) ) )
+#### MAE( y, yhat ) 
 Calculates the mean absolute error.
 
-#### MAPE( y, yhat ) = ( 100.0 / size(Y)[1] ) * sum( abs.( ( y - yhat ) / y ) )
+#### MAPE( y, yhat ) 
 Calculates the mean absolute percent error.
 
-#### SSE( y, yhat )  = sum( (yhat .- y) .^ 2  )
+#### SSE( y, yhat ) 
 Calculates the sum of squared errors.
 
-#### MSE( y, yhat )  = SSE(y, yhat) / size(y)[1]
+#### MSE( y, yhat ) 
 Calculates the mean sum of squared errors.
 
-#### RMSE( y, yhat ) = sqrt( SSE(y, yhat) / size(y)[1] )
+#### RMSE( y, yhat ) 
 Calculates the root mean sum of squared errors
 
 #### PercentRMSE( y, yhat )
 Calculates the percent root mean squared errors
 
-#### SSTotal( y )     = sum( ( y    .- StatsBase.mean( y ) ) .^ 2 )
+#### SSTotal( y ) 
 Calculates the total sum of squares
 
-#### SSReg( y, yhat ) = sum( ( yhat .- StatsBase.mean( y ) ) .^ 2 )
+#### SSReg( y, yhat ) 
 Calculates the regression sum of squares
 
-#### SSRes( y, yhat ) = sum( ( y - yhat ) .^ 2 )
+#### SSRes( y, yhat ) 
 Calculates the residual sum of squares
 
-#### RSquare( y, yhat ) = 1.0 - ( SSRes(y, yhat) / SSTotal(y) )
+#### RSquare( y, yhat ) 
 Calculates the R square statistics
 
 #### PearsonCorrelationCoefficient(y, yhat) 
