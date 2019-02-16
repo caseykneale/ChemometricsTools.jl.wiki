@@ -1,4 +1,17 @@
-# Pipelines: A tutorial
+# Pipelines: 
+
+# API
+
+### Pipeline( X, FnStack...)
+Constructs a pipeline object out of an Array X, and a stack of univariate transformations, preprocessing methods, etc.
+
+### PipelineInPlace( X, FnStack...)
+Will construct a pipeline object, but inplace changes the Array X as though it has been sent through the pipeline.
+
+### (P::Pipeline)(Z; inverse = false)
+Pipeline objects can transform an Array Z forwards or backwards(if entirely composed of transformations) depending on the state of the inverse keyword argument.
+
+##Tutorial
 Multiple [Transformations](https://github.com/caseykneale/ChemometricsTools/wiki/Transforms) can be easily chained together and stored using "Pipelines". Preprocessing methods, or really any executable function may be included in a pipeline, but that will likely mean it can no longer be inverted. Pipelines are basically convenience functions, but are somewhat flexible and can be used for automated searches,
 ```julia
 PreprocessPipe = Pipeline(FauxSpectra1, RangeNorm, Center);
@@ -70,4 +83,7 @@ Current == LoopyPipe(RealSpectra)
 Looks like our automation driven pipeline is equivalent to the loop it took to make it. More importantly did we remove scatter after 3 automated iterations of MSC?
 ![loopymsc](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/Loopy.png)
 
-Yes, yes we did. Pretty easy right?
+Yes, yes we did. Pretty easy right? Still don't get it? Maybe the API will help,
+
+
+
