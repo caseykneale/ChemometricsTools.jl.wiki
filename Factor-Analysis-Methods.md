@@ -20,6 +20,6 @@ LDA objects can be used to project new data (Z) into the LDA basis.
 #### ExplainedVariance(PCA/LDA)
 Outputs the explained variance of the PCA or LDA transforms.
 
-#Untested
+# Untested
 #### CanonicalCorrelationAnalysis(A, B)
 Performs canonical correlation analysis, and returns a CCA object...
