@@ -83,7 +83,7 @@ Current == LoopyPipe(RealSpectra)
 Looks like our automation driven pipeline is equivalent to the loop it took to make it. More importantly did we remove scatter after 3 automated iterations of MSC?
 ![loopymsc](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/Loopy.png)
 
-Yes, yes we did. Pretty easy right? Still don't get it? Maybe the API will help,
+Yes, yes we did. Pretty easy right?
 
 
 
