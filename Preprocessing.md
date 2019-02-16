@@ -1,12 +1,36 @@
 # Preprocessing
 
-FirstDerivative
-SecondDerivative
-FractionalDerivative
-SavitzkyGolay
+The methods contained here are preprocessing methods, they are commonly employed ways to irreversibly transform data. These are unlike [Transformations](https://github.com/caseykneale/ChemometricsTools/wiki/Transformations) they do NOT have inverses. They can be used in pipelines, but only to transform data in one direction.
 
-MultiplicativeScatterCorrection
+#API
+### FirstDerivative(X)
+Finds the row-wise numerical derivative (difference between consecutive columns). This results in the loss of a column.
+*Note: This operation results in the loss of a column dimension.*
 
-OrthogonalSignalCorrection
+### SecondDerivative(X)
+Finds the row-wise second numerical derivative (composition of 2 FirstDerivative() calls on X). 
+*Note: This operation results in the loss of two column dimensions.*
 
-DirectStandardization
+### FractionalDerivative(Y, X = 1 : length(Y); Order = 0.5)
+Calculates the Grunwald-Leitnikov fractional order derivative on every row of Array Y. Array X is a vector that has the spacing between column-wise entries in X. This can be a scalar if that is constant (common in spectroscopy). Order is the fractional order of the derivative. 
+*Note: This operation results in the loss of a column dimension.*
+
+### SavitzkyGolay(X, Delta, PolyOrder, windowsize)
+Performs SavitskyGolay smoothing across every row in an Array X. The window size is the size of the convolution window, PolyOrder is the order of the polynomial, and Delta is the order of the derivative.
+
+### MultiplicativeScatterCorrection(X)
+Performs Multiplicated Scatter Correction to remove scatter from an Array X, of spectral signatures. This function returns an MultiplicativeScatterCorrection object which can be applied to new data(Z) as follows:
+```julia
+msc = MultiplicativeScatterCorrection(X)
+msc(Z)
+```
+
+### OrthogonalSignalCorrection(X, Y; Factors = 1)
+Performs Thomas Fearn's Orthogonal Signal Correction to an endogenous X and exogenous Y. The number of Factors are the number of orthogonal components to be removed from X. This function returns an OSC object, which can be applied to new data (Z) as follows:
+```julia
+osc = OrthogonalSignalCorrection(X, Y; Factors = 1)
+osc(Z; Factors)
+```
+
+#Untested...
+### DirectStandardization
