@@ -11,8 +11,8 @@ Will construct a pipeline object, but inplace changes the Array X as though it h
 ### (P::Pipeline)(Z; inverse = false)
 Pipeline objects can transform an Array Z forwards or backwards(if entirely composed of transformations) depending on the state of the inverse keyword argument.
 
-##Tutorial
-Multiple [Transformations](https://github.com/caseykneale/ChemometricsTools/wiki/Transforms) can be easily chained together and stored using "Pipelines". Preprocessing methods, or really any executable function may be included in a pipeline, but that will likely mean it can no longer be inverted. Pipelines are basically convenience functions, but are somewhat flexible and can be used for automated searches,
+## Tutorial
+Multiple [Transformations](https://github.com/caseykneale/ChemometricsTools/wiki/Transforms) can be easily chained together and stored using "Pipelines". [Preprocessing](https://github.com/caseykneale/ChemometricsTools/wiki/Preprocessing) methods, or really any univariate function may be included in a pipeline, but that will likely mean it can no longer be inverted. Pipelines are basically convenience functions, but are somewhat flexible and can be used for automated searches,
 ```julia
 PreprocessPipe = Pipeline(FauxSpectra1, RangeNorm, Center);
 Processed = PreprocessPipe(FauxSpectra1);
