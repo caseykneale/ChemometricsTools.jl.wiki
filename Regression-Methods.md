@@ -1,1 +1,19 @@
-todo
+# API
+
+#### Prediction
+All RegressionModel objects can be called as functions with new data to form predictions.
+
+#### ClassicLeastSquares( X, Y; Bias = false )
+Makes a regression model of the form ```Y = AX``` with or without a bias term. Returns a CLS object.
+
+#### RidgeRegression( X, Y, Penalty; Bias = false )
+Makes a regression model of the form ```Y = AX``` penalized by the L2 norm (Penalty) with or without a bias term. Returns a CLS object.
+
+#### PrincipalComponentRegression(PCAObject, Y )
+Takes a PCA Object, and forms regression between the scores and the Y vector. Returns a PrincipalComponentRegression object
+
+#### PartialLeastSquares( X, Y; Factors = minimum(size(X)) - 2, tolerance = 1e-8, maxiters = 200 )
+Forms a partial least squares regression model between X and Y. PLS1 and PLS2 are supported. Returns a PLS object.
+
+#### ExtremeLearningMachine(X, Y, ReservoirSize = 10; ActivationFn = sigmoid)
+Creates an extreme learning machine regression model of the form ```Y = Fn(X * Reservoir) * Coefficients```. Returns an ELM object.
