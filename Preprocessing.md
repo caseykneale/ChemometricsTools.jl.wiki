@@ -2,7 +2,7 @@
 
 The methods contained here are preprocessing methods, they are commonly employed ways to irreversibly transform data. These are unlike [Transformations](https://github.com/caseykneale/ChemometricsTools/wiki/Transformations) they do NOT have inverses. They can be used in pipelines, but only to transform data in one direction.
 
-#API
+# API
 ### FirstDerivative(X)
 Finds the row-wise numerical derivative (difference between consecutive columns). This results in the loss of a column.
 *Note: This operation results in the loss of a column dimension.*
