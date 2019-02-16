@@ -43,7 +43,7 @@ We can take advantage of how pipelines are created; at their core they are tuple
 *Loopy MSC: A Simple Way to Improve Multiplicative Scatter Correction. Willem Windig, Jeremy Shaver, Rasmus Bro. Applied Spectroscopy. 2008. Vol 62, issue: 10, 1153-1159*
 
 First let's look at the classic Diesel data before applying Loopy MSC
-![Before Loopy MSC](/images/Raw.png)
+![Before Loopy MSC](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/raw.png)
 
 Alright, there is scatter, let's go for it,
 ```julia
