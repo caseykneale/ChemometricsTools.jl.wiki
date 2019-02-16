@@ -1,3 +1,20 @@
 # ChemometricsTools: The Julia Chemometrics Library
 
 This package serves to allow end-users access essential chemometrics methods in a convenient and reliable way. It is a lightweight library written for performance and longevity. That being said, it's a bit of a work in progress and if you find any bugs please make an issue! 
+
+## Support:
+This package was written in Julia 1.0 but should run fine in 1.1 or later releases. 
+
+## Installation:
+Unfortunately this is not an official Julia package yet. Until it gets curated here's how to install it,
+
+Git clone the repository to a directory of your choosing
+```julia
+using Pkg
+LastDir = pwd()
+cd("/your/path/here/ChemometricsTools/")
+Pkg.activate(".")
+Pkg.resolve()
+using ChemometricsTools
+cd(LastDir)
+```
