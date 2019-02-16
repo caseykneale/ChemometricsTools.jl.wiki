@@ -43,7 +43,7 @@ We can take advantage of how pipelines are created; at their core they are tuple
 *Loopy MSC: A Simple Way to Improve Multiplicative Scatter Correction. Willem Windig, Jeremy Shaver, Rasmus Bro. Applied Spectroscopy. 2008. Vol 62, issue: 10, 1153-1159*
 
 First let's look at the classic Diesel data before applying Loopy MSC
-![Before Loopy MSC](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/raw.png)
+![rawspectra](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/Raw.png)
 
 Alright, there is scatter, let's go for it,
 ```julia
@@ -68,7 +68,6 @@ For a sanity check we can ensure the output of the algorithm  is the same as the
 Current == LoopyPipe(RealSpectra)
 ```
 Looks like our automation driven pipeline is equivalent to the loop it took to make it. More importantly did we remove scatter after 3 automated iterations of MSC?
-
-![After Loopy MSC](/images/Loopy.png)
+![https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/Loopy.png](loopymsc)
 
 Yes, yes we did. Pretty easy right?
