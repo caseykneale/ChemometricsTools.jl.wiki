@@ -47,4 +47,15 @@ Calculates the Pearson correlation coefficient.
 
 #### MulticlassStats(Y, GT, schema; Microaverage = true)
 Returns a dictionary of multiclass or binary class classification statistics between a predicted Y encoding and a ground truth (GT) record for the data. The schema for the encoding must also be provided. Micro averaging or macro averaging can be selected. 
+
 The dictionary returned contains the following entries: "ConfusionMatrix", "TP", "FP", "TN", "FN", "Sensitivity", "Specificity", "Precision", "Recall", "Accuracy", "FMeasure", "FAR", "FNR"
+
+### Clustering Metrics
+#### TotalClusterSS( Clustered::ClusterModel )
+Takes a ClusterModel output and returns the total sum of squares for the clustering.
+#### WithinClusterSS( Clustered::ClusterModel )
+Takes a ClusterModel output and returns the within cluster sum of squares.
+#### BetweenClusterSS( Clustered::ClusterModel )
+Takes a ClusterModel output and returns the between cluster sum of squares.
+
+   
