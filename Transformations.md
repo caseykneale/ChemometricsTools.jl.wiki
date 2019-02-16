@@ -20,7 +20,20 @@ RMSE(FauxSpectra2, SNV(Transformed2; inverse = true)) < 1e-14
 
 We can use transformations to treat data from multiple sources the same way. This helps mitigate user-error for cases where test data is scaled based on training data, calibration transfer, etc. [Pipelines](https://github.com/caseykneale/ChemometricsTools/wiki/Pipelines) are a logical and convenient extension of transformations.
 
-
 ***
+# API
 
+### Center(X): 
+Acquires the mean of each column in X provided and returns a transform that will subtract those column means from any future data. 
+
+### Scale(X): 
+Acquires the standard deviation of each column in X provided and returns a transform that will divide those column-wise standard deviation from any future data.
+
+### StandardNormalVariate(X):
+This is a composition of Center and Scale (in that order).
+
+### RangeNorm(X):
+Acquires the minimum and maximum of each column in X provided and returns a transform that performs the following operation ```(Z - min(X))/(max(X) - min(X))``` on any future data. This has the important effect of scaling all values observed in the range of X to be between 0 and 1.
+
+### Logit(X):
 
