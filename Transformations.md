@@ -1,5 +1,5 @@
 ### Transforms
-Two design choices introduced in this package are "Transformations" and "Pipelines". Transformations are the smallest unit of a 'pipeline'. They are simply functions that have a deterministic inverse. For example if we mean center our data and store the mean vector, we can always invert the transform by adding the mean back to the data. That's effectively what transforms do, they provide to and from common data transformations used in chemometrics.
+Two design choices introduced in this package are "Transformations" and "[Pipelines](https://github.com/caseykneale/ChemometricsTools/wiki/Pipelines)". Transformations are the smallest unit of a 'pipeline'. They are simply functions that have a deterministic inverse. For example if we mean center our data and store the mean vector, we can always invert the transform by adding the mean back to the data. That's effectively what transforms do, they provide to and from common data transformations used in chemometrics.
 
 Let's start with a trivial example with faux data where a random matrix of data is center scaled and divided by the standard deviation(StandardNormalVariate):
 ```julia
@@ -18,7 +18,7 @@ RMSE(FauxSpectra1, SNV(Transformed1; inverse = true)) < 1e-14
 RMSE(FauxSpectra2, SNV(Transformed2; inverse = true)) < 1e-14
 ```
 
-We can use transformations to treat data from multiple sources the same way. This helps mitigate user-error for cases where test data is scaled based on training data, calibration transfer, etc. Pipelines are a logical and convenient extension of transformations.
+We can use transformations to treat data from multiple sources the same way. This helps mitigate user-error for cases where test data is scaled based on training data, calibration transfer, etc. [Pipelines](https://github.com/caseykneale/ChemometricsTools/wiki/Pipelines) are a logical and convenient extension of transformations.
 
 
 ***
