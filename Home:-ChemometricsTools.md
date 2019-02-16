@@ -3,7 +3,7 @@
 This package serves to allow end-users access essential chemometrics methods in a convenient and reliable way. It is a lightweight library written for performance and longevity. That being said, it's a bit of a work in progress and if you find any bugs please make an issue! 
 
 ## Support:
-This package was written in Julia 1.0 but should run fine in 1.1 or later releases. 
+This package was written in [Julia 1.0](https://julialang.org/) but should run fine in 1.1 or later releases. 
 
 ## Installation:
 Unfortunately this is not an official Julia package yet. Until it gets curated here's how to install it,
