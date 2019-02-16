@@ -26,11 +26,11 @@ msc(Z)
 ```
 
 ### OrthogonalSignalCorrection(X, Y; Factors = 1)
-Performs Thomas Fearn's Orthogonal Signal Correction to an endogenous X and exogenous Y. The number of Factors are the number of orthogonal components to be removed from X. This function returns an OSC object, which can be applied to new data (Z) as follows:
+Performs Thomas Fearn's Orthogonal Signal Correction to an endogenous X and exogenous Y. This is commonly used in calibration transfer methods. The number of Factors are the number of orthogonal components to be removed from X. This function returns an OSC object, which can be applied to new data (Z) as follows:
 ```julia
 osc = OrthogonalSignalCorrection(X, Y; Factors = 1)
 osc(Z; Factors)
 ```
 
-#Untested...
+# Untested...
 ### DirectStandardization
