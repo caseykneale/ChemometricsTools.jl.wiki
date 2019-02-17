@@ -87,4 +87,4 @@ println("RMSEP: ", RMSE(PLSR1(tds2to1; Factors = 7), tsty))
 
 ```> RMSEP: 5.693023386113084```
 
-So in conclusion we can transform the data from instrument 2 to be similar to that of instrument 1. The errors we see are effectively commensurate between the data sources. Also, look ChemometricsTools has some calibration transfer methods! OSC is also included, and maybe by the time you're reading this a few others.
+So in conclusion we can transform the data from instrument 2 to be similar to that of instrument 1. The errors we see are effectively commensurate between the data sources with this transform, and without it the error is about 2x greater. Maybe the main point here is "look ChemometricsTools has some calibration transfer methods!" OSC is also included, and maybe by the time you're reading this a few others.
