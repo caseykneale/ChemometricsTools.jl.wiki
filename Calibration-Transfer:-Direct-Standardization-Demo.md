@@ -8,7 +8,8 @@ First let's look at our linear sources of variation to get a feel for the data,
 pca = PCA(calib1; Factors = 20);
 plot(cumsum(ExplainedVariance(pca)), title = "Scree plot", xlabel = "PC's", ylabel = "Variance Explained")
 ```
-![cv](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CalibTransferDemo/Scree.png )
+![scree](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CalibTransferDemo/scree.png )
+*Yea so this isn't a true screen plot, but its the same information...*
 
 Looks like after ~5 factors we have garbage w.r.t X decompositions, good to know. So I'd venture to guess a maximum of 15 Latent Variables for a PLS-1 regression is more than a good enough cut-off for cross-validaiton.
 
