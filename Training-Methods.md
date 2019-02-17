@@ -22,7 +22,7 @@ BestLV = argmin(Err)
 PLSR = PartialLeastSquares(TrainX, TrainY; Factors = BestLV)
 RMSE( PLSR(TestX), TestY )
 ```
-![20 fold cross validation](/images/CV.png)
+![20folds](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CV.png)
 
 That's great right? but, hey that was kind of slow. Knowing what we know about ALS based models, we can do the same operation in linear time with respect to latent factors by computing the most latent variables first and only recomputing the regression coefficients. An example of this is below,
 
