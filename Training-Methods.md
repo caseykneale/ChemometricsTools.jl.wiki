@@ -6,7 +6,7 @@ Splits the data in X and Y randomly by the Proportion given. This method returns
 Splits the data into even and odd pairs. This method returns a 2-Tuple of 2-Tuples which have the following form: ``` ((TrainX,TrainY),(ValidateX,ValidateY)
 
 ### VenetianBlinds(X)
-The same as VenetianBlinds(X) but for one array, and returns a 2-Tuple.
+The same as VenetianBlinds(X,Y) but for one array, and returns a 2-Tuple.
 
 #### Shuffle( X, Y )
 Shuffled the X data without replacement
