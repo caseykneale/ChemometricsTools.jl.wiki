@@ -4,6 +4,11 @@ ChemometricsTools has some curve resolution methods baked in. So far NMF, SIMPLI
 Anyways, because we know, the pure spectra look like the following:
 ![pure](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/PureSComps.png)
 
+*Note: There are three components (water, acetic acid, methanol), but their spectra were collected in duplicate.*
+
+And the concentration profiles of the components follow the following simplex design,
+![pureC](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/PureCComps.png)
+
 But the models we are using will only see the following (no pure components)
 ![impure](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/mixture.png)
 
