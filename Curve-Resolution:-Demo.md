@@ -38,9 +38,15 @@ cuts = S_Simplisma[ [1,3,17], :];
 
 ![MCRALSS](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/MCRALSS.png)
 
+### Spectral Recovery Discussion (Results by Eye):
+As we can see, NMF does resolve a few components that resemble a few of the actual pure components, but it really butchers the 3rd. While SIMPLISMA does a good job, at finding spectra that look "real" there are characteristics missing from the true spectra. It must be stated; SIMPLISMA isn't for NIR, finding *pure variables* in dozens... err... hundreds of over-lapping bands isn't really ideal. However, MCR-ALS quickly made work of those initial SIMPLISMA estimates and seems to have found some estimates that somewhat closely resemble the pure components.
+
 ***
+### Concentration Profile Discussion (Results by Eye):
 ![NMFC](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/NMFC.png)
 
 ![SIMPLISMAC](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/SIMPLISMAC.png)
 
 ![MCRALSC](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/MCRALSC.png)
+
+NMF and SIMPLISMA have basically botched this dataset with regards to the concentration profiles. While MCR-ALS does relatively fine. Oops forgot, the ground truth concentrations...
