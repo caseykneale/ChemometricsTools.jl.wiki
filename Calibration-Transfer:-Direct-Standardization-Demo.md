@@ -9,6 +9,7 @@ pca = PCA(calib1; Factors = 20);
 plot(cumsum(ExplainedVariance(pca)), title = "Scree plot", xlabel = "PC's", ylabel = "Variance Explained")
 ```
 ![scree](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CalibTransferDemo/scree.png )
+
 *Yea so this isn't a true Scree plot, but it has the same information...*
 
 Looks like after ~5 factors we have garbage w.r.t X decompositions, good to know. So I'd venture to guess a maximum of 15 Latent Variables for a PLS-1 regression is more than a good enough cut-off for cross-validaiton.
@@ -43,14 +44,18 @@ Kind of hacky, but it works fine, we see that 7 factors is optimal on the hold o
 ```julia
 println("RMSEP: ", RMSE(PLSR1(tst1; Factors = 7), tsty))
 ```
+
 ```> RMSEP: 4.76860402876937```
+
 
 ### Getting to the point
 So why do we need to do a calibration transfer? Same chemical, same type of measurement, even the same wavelengths recorded. Hah, learn basic analytical chemistry, or at least, do the naive thing, apply this model to the measurements on instrument 2. See what error you get.
 ```julia
 println("RMSEP: ", RMSE(PLSR1(tst2; Factors = 7), tsty))
 ```
-```RMSEP: 10.303430504546292```
+
+```>RMSEP: 10.303430504546292```
+
 The prediction error is about 2 fold, in this case it'd be hard to argue this is a useful model at all. Especially if you check the residuals. It's pretty clear the contributions of variance across multiple instruments are not the same in this case.
 
 ### Now for some calibration transfer!
@@ -79,6 +84,7 @@ Looks like 9 LVs is pretty good. Lets see how the transferred data compares on t
 ```julia
 println("RMSEP: ", RMSE(PLSR1(tds2to1; Factors = 7), tsty))
 ```
+
 ```> RMSEP: 5.693023386113084```
 
 So in conclusion we can transform the data from instrument 2 to be similar to that of instrument 1. The errors we see are effectively commensurate between the data sources. Also, look ChemometricsTools has some calibration transfer methods! OSC is also included, and maybe by the time you're reading this a few others.
