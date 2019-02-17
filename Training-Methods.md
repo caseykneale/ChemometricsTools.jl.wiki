@@ -9,7 +9,11 @@ Splits the data into even and odd pairs. This method returns a 2-Tuple of 2-Tupl
 The same as VenetianBlinds(X,Y) but for one array, and returns a 2-Tuple.
 
 #### Shuffle( X, Y )
-Shuffled the X data without replacement
+Shuffles the X and Y data without replacement returns a 2-Tuple of the shuffled set.
+
+#### Shuffle!( X, Y )
+Shuffles the X and Y data without replacement in place. Meaning this alters the order of the data in memory and this function does not return anything.
+
 
 #### KennardStone(X, TrainSamples; distance = "euclidean")
 Performs kennard stone sampling from the samples in X, using N (TrainSamples) training samples. The distance measure can be "euclidean" or "manhattan". An example image of randomly sampling a 2-D gaussian is given below,
