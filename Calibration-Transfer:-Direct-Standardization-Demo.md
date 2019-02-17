@@ -58,7 +58,7 @@ println("RMSEP: ", RMSE(PLSR1(tst2; Factors = 7), tsty))
 
 The prediction error is about 2 fold, in this case it'd be hard to argue this is a useful model at all. Especially if you check the residuals. It's pretty clear the contributions of variance across multiple instruments are not the same in this case.
 
-### Now for some calibration transfer!
+### Now for calibration transfer!
 So let's use DirectStandardization. First we'll find the optimal number of DirectStandardization Factors to include in our model. We can do that on our hold out set and this should be very fast because we have a hold out set, so we can do this with some inefficient code.
 
 ```julia
@@ -87,4 +87,4 @@ println("RMSEP: ", RMSE(PLSR1(tds2to1; Factors = 7), tsty))
 
 ```> RMSEP: 5.693023386113084```
 
-Viola... So in conclusion we can transform the data from instrument 2 to be similar to that of instrument 1. The errors we see are effectively commensurate between the data sources with this transform, and without it the error is about 2x greater. Maybe the main point here is "look ChemometricsTools has some calibration transfer methods!" OSC is also included, and maybe by the time you're reading this a few others.
+Viola... So in conclusion we can transform the data from instrument 2 to be similar to that of instrument 1. The errors we see are effectively commensurate between the data sources with this transform, and without it the error is about 2x greater. Maybe the main point here is "look ChemometricsTools has some calibration transfer methods and the tools included work". OSC is also included, and maybe by the time you're reading this a few others.
