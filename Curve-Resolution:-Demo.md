@@ -2,8 +2,10 @@
 ChemometricsTools has some curve resolution methods baked in. So far NMF, SIMPLISMA, and MCR-ALS are included. If you aren't familiar with them, they are used to extract spectral and concentration estimates from unknown mixtures in chemical signals. Below is an example of spectra which are composed of signals from a mixture of a 3 components. The beauty of this example is that, we know what is in it, in a forensic or real-world situation we won't know what is in it, and we have to rely on domain knowledge, physical reasoning, and metrics to determine the validity of our results.
 
 Anyways, because we know, the pure spectra look like the following:
+![pure](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/PureSComps.png)
 
-
+But the models we are using will only see the following (no pure components)
+![impure](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/mixture.png)
 
 ```julia
 Raw = CSV.read("/triliq.csv");
@@ -14,6 +16,7 @@ impure = [collect(1:9); collect(12:19);collect(22:27)];
 Mixture = Mixture[impure,:];
 ```
 
+Great, so now let's run NMF, SIMPLISMA, and MCR-ALS with the SIMPLISMA estimates.
 
 ```julia
 ( W_NMF, H_NMF ) = NMF(Mixture; Factors = 3, maxiters = 300, tolerance = 1e-8)
@@ -28,3 +31,16 @@ cuts = S_Simplisma[ [1,3,17], :];
                                     nonnegative = (true, true) )
 ```
 
+***
+![NMFS](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/NMFS.png)
+
+![SIMPLISMAS](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/SIMPLISMAS.png)
+
+![MCRALSS](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/MCRALSS.png)
+
+***
+![NMFC](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/NMFC.png)
+
+![SIMPLISMAC](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/SIMPLISMAC.png)
+
+![MCRALSC](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/CurveResolutionDemo/MCRALSC.png)
