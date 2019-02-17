@@ -80,11 +80,11 @@ DS2to1 = DirectStandardization(calib1, calib2; Factors = OptimalDSFactor);
 tds2to1 = DS2to1(tst2; Factors = OptimalDSFactor);
 ```
 
-Looks like 9 LVs is pretty good. Lets see how the transferred data compares on the prediction set using the same model,
+Looks like 8 Factors in the DS transfer is pretty good. Lets see how the transferred data compares on the prediction set using the same model,
 ```julia
 println("RMSEP: ", RMSE(PLSR1(tds2to1; Factors = 7), tsty))
 ```
 
 ```> RMSEP: 5.693023386113084```
 
-So in conclusion we can transform the data from instrument 2 to be similar to that of instrument 1. The errors we see are effectively commensurate between the data sources with this transform, and without it the error is about 2x greater. Maybe the main point here is "look ChemometricsTools has some calibration transfer methods!" OSC is also included, and maybe by the time you're reading this a few others.
+Viola... So in conclusion we can transform the data from instrument 2 to be similar to that of instrument 1. The errors we see are effectively commensurate between the data sources with this transform, and without it the error is about 2x greater. Maybe the main point here is "look ChemometricsTools has some calibration transfer methods!" OSC is also included, and maybe by the time you're reading this a few others.
