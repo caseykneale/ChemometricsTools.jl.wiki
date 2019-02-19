@@ -15,4 +15,7 @@ Returns a BlandAltman object that contains all the essential fields for making a
 can be plotted with the following recipe ```PlotChem(BlandAltman)```
 
 
+#### IntervalOverlay(Spectra, Intervals, Err)
+Plots an overlay of errorbars with widths described by the intervals and a spectra. Useful for SIPLS.
+
 
