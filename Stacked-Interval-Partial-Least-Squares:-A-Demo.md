@@ -2,9 +2,9 @@
 Here's a post I kind of debated making... I once read a paper stating that SISPLS was "too complicated" to implement, and used that as an argument to favor other methods. The method is dead simple. 
 
 ## Basically what we do is 
-1. break our spectra's columnspace into invervals (the size can be CV'd but below I just picked one), then we CV PLS models inside each interval. 
-2. On a hold out set(or via pooling), we find the error of our intervals
-3. We reciprically weight our errors
+1. Break our spectra's columnspace into invervals (the size can be CV'd but below I just picked one), then we CV PLS models inside each interval. 
+2. On a hold out set(or via pooling), we find the prediction error of our intervals
+3. We reciprocally weight our errors
 4. We apply those weights to future predictions via multiplication and sum the result of each interval model. 
 
 ### 1. Crossvalidate the interval models
@@ -37,6 +37,8 @@ For fun, we can view the weights of each intervals relative error on the CV'd sp
 ```julia
 IntervalOverlay(calib1, Intervals, CVErr)
 ```
+![CVERR](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/SISPLSDemo/Overlay.png)
+
 ### 2. Validate
 ```julia
 VErr = []
@@ -49,6 +51,9 @@ end
 ```julia
 StackedWeights = stackedweights(VErr);
 ```
+We can recycle that same plot recipe to observe what this weighting function does for us. The weights basically make intervals with lower error contribute more to the final stacked(additive) model,
+![OS](https://raw.githubusercontent.com/caseykneale/ChemometricsTools/master/images/SISPLSDemo/OverlayStacked.png)
+
 ### 4. Pool predictions on test set and weight results
 ```julia
 Results = zeros(size(tst1)[1]);
@@ -60,4 +65,4 @@ RMSE( Results, tsty)
 ```
 
 ```> 4.09```
-so the RMSE is about 0.6 less then that which we can observe from the same dataset using base PLSR in my calibration transfer demo.
+so the RMSE is about 0.6 less then that which we can observe from the same dataset using base PLSR in my [https://github.com/caseykneale/ChemometricsTools/wiki/Calibration-Transfer:-Direct-Standardization-Demo](Calibration Transfer Demo)
