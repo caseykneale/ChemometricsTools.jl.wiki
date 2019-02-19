@@ -65,4 +65,4 @@ RMSE( Results, tsty)
 ```
 
 ```> 4.09```
-so the RMSE is about 0.6 units less then that which we can observe from the same dataset using base PLSR in my [Calibration Transfer Demo](https://github.com/caseykneale/ChemometricsTools/wiki/Calibration-Transfer:-Direct-Standardization-Demo)
+so the RMSE is about 0.6 units less then that which we can observe from the same dataset using base PLSR in my [Calibration Transfer Demo](https://github.com/caseykneale/ChemometricsTools/wiki/Calibration-Transfer:-Direct-Standardization-Demo). This is actually really fast to run too.
