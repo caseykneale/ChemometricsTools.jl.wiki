@@ -9,6 +9,12 @@ Makes a regression model of the form ```Y = AX``` with or without a bias term. R
 #### RidgeRegression( X, Y, Penalty; Bias = false )
 Makes a regression model of the form ```Y = AX``` penalized by the L2 norm (Penalty) with or without a bias term. Returns a CLS object.
 
+#### KernelRidgeRegression( X, Y, Penalty; KernelParameter = 0.0, KernelType = "linear" )
+Returns an KRR object. KernelParameter is the kernel hyperparameter, and the KernelType can be either "linear" or "gaussian".
+
+#### LSSVM( X, Y, Penalty; KernelParameter = 0.0, KernelType = "linear" )
+Returns an LSSVM object. KernelParameter is the kernel hyperparameter, and the KernelType can be either "linear" or "gaussian". *Note: This is KernelRidgeRegression with a Bias term...*
+
 #### PrincipalComponentRegression(PCAObject, Y )
 Takes a PCA Object, and forms regression between the scores and the Y vector. Returns a PrincipalComponentRegression object
 
