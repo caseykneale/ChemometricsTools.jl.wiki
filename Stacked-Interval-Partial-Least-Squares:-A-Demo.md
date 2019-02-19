@@ -1,1 +1,63 @@
 # Stacked Interval Partial Least Squares
+Here's a post I kind of debated making... I once read a paper stating that SISPLS was "too complicated" to implement, and used that as an argument to favor other methods. The method is dead simple. 
+
+## Basically what we do is 
+1. break our spectra's columnspace into invervals (the size can be CV'd but below I just picked one), then we CV PLS models inside each interval. 
+2. On a hold out set(or via pooling), we find the error of our intervals
+3. We reciprically weight our errors
+4. We apply those weights to future predictions via multiplication and sum the result of each interval model. 
+
+### 1. Crossvalidate the interval models
+```julia
+MaxLvs = 10
+CVModels = []
+CVErr = []
+Intervals = MakeIntervals( size(calib1)[2], 30 );
+for interval in Intervals
+    IntervalError = repeat([0.0], MaxLvs);
+    Models = []
+
+    for Lv in MaxLvs:-1:1
+        for ( i, ( Fold, HoldOut ) ) in enumerate(KFoldsValidation(10, calib1, caliby))
+            if Lv == MaxLvs
+                KFoldModel = PartialLeastSquares(Fold[1][:,interval], Fold[2]; Factors = Lv)
+                push!( Models, KFoldModel )
+            end
+
+            Predictions = Models[i]( HoldOut[1][:, interval]; Factors = Lv)
+            IntervalError[Lv] += SSE( Predictions, HoldOut[2])
+        end
+    end
+    OptimalLv = argmin(IntervalError)
+    push!(CVModels, PartialLeastSquares(calib1[:, interval], caliby; Factors = OptimalLv) )
+    push!(CVErr,    IntervalError[OptimalLv] )
+end
+```
+For fun, we can view the weights of each intervals relative error on the CV'd spectra with this lovely convenience function,
+```julia
+IntervalOverlay(calib1, Intervals, CVErr)
+```
+### 2. Validate
+```julia
+VErr = []
+IntervalError = repeat([0.0], MaxLvs);
+for (model, interval) in enumerate(Intervals)
+    push!(VErr, SSE( CVModels[model](valid1[:,interval]), validy) )
+end
+```
+### 3. Make reciprocal weights 
+```julia
+StackedWeights = stackedweights(VErr);
+```
+### 4. Pool predictions on test set and weight results
+```julia
+Results = zeros(size(tst1)[1]);
+for (model, interval) in enumerate(Intervals)
+    Results += CVModels[model](tst1[:,interval]) .* StackedWeights[model]
+end
+
+RMSE( Results, tsty)
+```
+
+```> 4.09```
+so the RMSE is about 0.6 less then that which we can observe from the same dataset using base PLSR in my calibration transfer demo.
