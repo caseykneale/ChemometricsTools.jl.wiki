@@ -1,7 +1,7 @@
 # Stacked Interval Partial Least Squares
-Here's a post I kind of debated making... I once read a paper stating that SISPLS was "too complicated" to implement, and used that as an argument to favor other methods. The method is dead simple. 
+Here's a post I kind of debated making... I once read a paper stating that SISPLS was "too complicated" to implement, and used that as an argument to favor other methods. The method is dead simple, almost emberrasingly so. What's complicated about it is providing it to end-users without shielding them from the internals, or leaving them with a pile of hard to read code. I decided, the way to go for 'advanced' methods, is to just provide convenience functions. It's up to the end-user to know what they are doing. Demo's are for helping ferry people along and showing atleast one way to do things.
 
-## Basically what we do is 
+### 4-Steps to SISPLS
 1. Break our spectra's columnspace into invervals (the size can be CV'd but below I just picked one), then we CV PLS models inside each interval. 
 2. On a hold out set(or via pooling), we find the prediction error of our intervals
 3. We reciprocally weight our errors
