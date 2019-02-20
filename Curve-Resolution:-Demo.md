@@ -25,7 +25,6 @@ Great, so now let's run NMF, SIMPLISMA, and MCR-ALS with the SIMPLISMA estimates
 
 ```julia
 ( W_NMF, H_NMF ) = NMF(Mixture; Factors = 3, maxiters = 300, tolerance = 1e-8)
-```julia
 (C_Simplisma,S_Simplisma, vars) = SIMPLISMA(Mixture; Factors = 18)
 vars
 #Find purest variables that are not neighbors with one another
