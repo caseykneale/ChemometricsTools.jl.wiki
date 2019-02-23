@@ -45,6 +45,16 @@ Builds a LogisticRegression object using GradientDescent.
 
 Predictions can be formed by calling the following function from the LogisticRegression object: ```( model::LogisticRegression )( X )```
 
+#### GaussianNaiveBayes(X,Y)
+Builds a GaussianNaiveBayes object using the classic algorithm with log likelihoods.
+
+Predictions can be formed by calling the following function from the GaussianNaiveBayes object: ``` (gnb::GaussianNaiveBayes)(X)```
+
+#### ClassificationTree(x, y; gainfn = entropy, maxdepth = 4, minbranchsize = 3)
+Builds a CART object using either gini or entropy as a partioning method. Y must be a one hot encoded 2-Array.
+
+Predictions can be formed by calling the following function from the CART object: ```(M::CART)(x)```
+
 ***
 ## Tutorial:
 There's also a bunch of tools for changes of basis such as: principal components analysis, linear discriminant analysis, orthogonal signal correction, etc. With those kinds of tools we can reduce the dimensions of our data and make classes more separable. So separable that trivial classification methods like a Gaussian discriminant can get us pretty good results. Below is an example analysis performed on mid-infrared spectra of strawberry purees and adulterated strawberry purees (yes fraudulent food items are a common concern).
