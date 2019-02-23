@@ -37,3 +37,6 @@ Acquires the minimum and maximum of each column in X provided and returns a tran
 
 ### Logit(X):
 Applies a logit transform(```log( X / (1.0 - X) )```) to every data point in the scalar/array X.
+
+#### BoxCox(lambda) = return BoxCox(X; inverse = false) 
+Creates a BoxCox transform with the desired hyperparameter lambda.
