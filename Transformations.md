@@ -29,7 +29,7 @@ Acquires the mean of each column in X provided and returns a transform that will
 ### Scale(X): 
 Acquires the standard deviation of each column in X provided and returns a transform that will divide those column-wise standard deviation from any future data.
 
-### StandardNormalVariate(X):
+### CenterScale(X):
 This is a composition of Center and Scale (in that order).
 
 ### RangeNorm(X):
