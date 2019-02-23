@@ -53,3 +53,10 @@ Performs Thomas Fearn's Orthogonal Signal Correction to an endogenous X and exog
 osc = OrthogonalSignalCorrection(X, Y; Factors = 1)
 osc(Z; Factors)
 ```
+
+#### DirectStandardization(InstrumentX1, InstrumentX2; Factors = minimum(collect(size(InstrumentX1))) - 1)
+Makes a Direct Standardization object to facilitate the transfer from Instrument #2 to Instrument #1 . The returned object can be used to transfer unseen data to the approximated space of instrument 1 as follows...
+```julia
+ds = DirectStandardization(Instrument1, Instrument2; Factors = 5)
+ds(NewInstrument2)
+```
