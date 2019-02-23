@@ -24,9 +24,5 @@ Forms a partial least squares regression model between X and Y. PLS1 and PLS2 ar
 #### ExtremeLearningMachine(X, Y, ReservoirSize = 10; ActivationFn = sigmoid)
 Creates an extreme learning machine regression model of the form ```Y = Fn(X * Reservoir) * Coefficients```. Returns an ELM object.
 
-
-
 #### RegressionTree(x, y; gainfn = entropy, maxdepth = 4, minbranchsize = 3)
 Builds a CART object using sum of square deviations (ssd) as a partitioning method. Y must be a property vector.
-
-Predictions can be formed by calling the following function from the CART object: ```(M::CART)(x)```
