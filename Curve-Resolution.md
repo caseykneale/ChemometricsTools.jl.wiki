@@ -1,5 +1,11 @@
 # API
 
+#### BTEMobjective( a, X )
+Returns the loss of the BTEM Objective function. Warning: the objective function used in this package does not match that of Garland et. al. this was made from memory and will be updated to the published form as soon as I find the paper.
+
+#### BTEM(X, bands = nothing; Factors = 3, particles = 50, maxiters = 1000)
+Resolves a spectra from a mixture via Band Target Entropy Minimization. Instead of using Simulated Annealing an in-house Particle Swarm Optimizer is used.
+
 #### NMF(X; Factors = 1, tolerance = 1e-7, maxiters = 200)
 Performs one variation of non-negative matrix factorization on Array X. 
 
