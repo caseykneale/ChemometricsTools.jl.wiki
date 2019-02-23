@@ -3,6 +3,9 @@
 ## Voting Schemes
 
 #### HighestVote(yhat)
+Returns the column for each row that has the highest value(a one cold encoding).  
+
+#### HighestVoteOneHot(yhat)
 Turns the highest column-wise value to a 1 and the others to zeros per row.  
 
 #### Threshold(yhat; level = 0.5) 
