@@ -23,19 +23,19 @@ We can use transformations to treat data from multiple sources the same way. Thi
 ***
 # API
 
-### Center(X): 
+#### Center(X): 
 Acquires the mean of each column in X provided and returns a transform that will subtract those column means from any future data. 
 
-### Scale(X): 
+#### Scale(X): 
 Acquires the standard deviation of each column in X provided and returns a transform that will divide those column-wise standard deviation from any future data.
 
-### CenterScale(X):
+#### CenterScale(X):
 This is a composition of Center and Scale (in that order).
 
-### RangeNorm(X):
+#### RangeNorm(X):
 Acquires the minimum and maximum of each column in X provided and returns a transform that performs the following operation ```(Z - min(X))/(max(X) - min(X))``` on any future data. This has the important effect of scaling all values observed in the range of X to be between 0 and 1 with respect to each column.
 
-### Logit(X):
+#### Logit(X):
 Applies a logit transform(```log( X / (1.0 - X) )```) to every data point in the scalar/array X.
 
 #### BoxCox(lambda) = return BoxCox(X; inverse = false) 
